@@ -1,0 +1,118 @@
+{
+  "timeout_s": 120,
+  "buffers": {
+    "weights": {
+      "address": "0x0",
+      "input": "weights.bin"
+    },
+    "input": {
+      "address": "0x80000000",
+      "input": "input.bin"
+    },
+    "scratch": {
+      "address": "0x90000000",
+      "scratch_bytes": 285212672
+    },
+    "output": {
+      "address": "0x100000000",
+      "output_bytes": 33554432
+    }
+  },
+  "registers": {
+    "a0": {
+      "offset": "0x10",
+      "bits": 64,
+      "value": 0
+    },
+    "w0": {
+      "offset": "0x1c",
+      "bits": 64,
+      "value": 0
+    },
+    "r0": {
+      "offset": "0x28",
+      "bits": 64,
+      "value": 0
+    },
+    "o0": {
+      "offset": "0x34",
+      "bits": 64,
+      "value": 0
+    },
+    "a1": {
+      "offset": "0x40",
+      "bits": 64,
+      "value": 0
+    },
+    "w1": {
+      "offset": "0x4c",
+      "bits": 64,
+      "value": 0
+    },
+    "r1": {
+      "offset": "0x58",
+      "bits": 64,
+      "value": 0
+    },
+    "o1": {
+      "offset": "0x64",
+      "bits": 64,
+      "value": 0
+    },
+    "a2": {
+      "offset": "0x70",
+      "bits": 64,
+      "value": 0
+    },
+    "w2": {
+      "offset": "0x7c",
+      "bits": 64,
+      "value": 0
+    },
+    "r2": {
+      "offset": "0x88",
+      "bits": 64,
+      "value": 0
+    },
+    "o2": {
+      "offset": "0x94",
+      "bits": 64,
+      "value": 0
+    },
+    "w_addr": {
+      "offset": "0xa0",
+      "bits": 64,
+      "value": "weights"
+    },
+    "in_addr": {
+      "offset": "0xac",
+      "bits": 64,
+      "value": "input"
+    },
+    "out_addr": {
+      "offset": "0xb8",
+      "bits": 64,
+      "value": "output"
+    },
+    "scr_addr": {
+      "offset": "0xc4",
+      "bits": 64,
+      "value": "scratch"
+    },
+    "enc_layers": {
+      "offset": "0xd0",
+      "bits": 32,
+      "value": 24
+    },
+    "pred_layers": {
+      "offset": "0xd8",
+      "bits": 32,
+      "value": 12
+    },
+    "skip_mask": {
+      "offset": "0xe0",
+      "bits": 32,
+      "value": 0
+    }
+  }
+}

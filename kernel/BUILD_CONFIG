@@ -1,0 +1,10 @@
+# Final kernel: vjepa2t (three tiles), configuration x8fit1 = x6m (X6 + chunked overlap) + packed 8-bit
+# predictor attention (TILE_P8M), LayerNorm on tile 2, softmax / output multipliers in fabric. HLS:
+#   KDEFS="-DGEMM_TM=2 -DTILE_ATT_MASK=2 -DTILE_GEM_MASK=5 -DTILE_FAB_MASK=3 -DTILE_FABE_MASK=0 -DTILE_LN_MASK=4 \
+#          -DTILE_FABL_MASK=4 -DTILE_HB1_STEP=64 -DGELU_LIN -DTILE_CHUNKS=4 -DTILE_P8M=1 -DTILE_SM_DSP=0 -DTILE_I2F=1 \
+#          -DTILE_OUT_DSP=0" TOP=vjepa2t GEMM_TM=2 EXPORT=1 vitis-run --mode hls --tcl kernel/hls.tcl
+# Tile 0: GEMM (fabric FP32), tile 1: attention (packed p8 for the predictor, hd 32), tile 2: GEMM (DSP FP32) + LayerNorm.
+# Build: src/build.sh unchanged with build/{link.ini, kernel.vlnv, kernel.mhz (125), hbm.recipe (0 = HBM AXI 250 MHz)}; F2 build passed (WNS +0.003 ns, WHS +0.009 ns), AFI agfi-07f88c8599413b698, F2: small 0.643 s, large 3.570 s, geomean 1.516 s, check.py passed.
+# kernel_ip.zip sha256 fb1c48a96051cf53... (HLS export of these sources with KDEFS below).
+# Spec model for bit-exact checks: spec_model.cpp built with -DGELU_LIN, run with --fx --split2 --rowsplit --p8m.
+KDEFS=-DGEMM_TM=2 -DTILE_ATT_MASK=2 -DTILE_GEM_MASK=5 -DTILE_FAB_MASK=3 -DTILE_FABE_MASK=0 -DTILE_LN_MASK=4 -DTILE_FABL_MASK=4 -DTILE_HB1_STEP=64 -DGELU_LIN -DTILE_CHUNKS=4 -DTILE_P8M=1 -DTILE_SM_DSP=0 -DTILE_I2F=1 -DTILE_OUT_DSP=0
