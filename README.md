@@ -39,6 +39,15 @@ The geometric mean latency is 1.516 s, with a 125 MHz kernel clock and the HBM A
 Every hardware rounding is mirrored in a bit-exact C++ model (`kernel/spec_model.cpp`), and the
 full C simulation of the kernel is bit-identical to it.
 
+## Alveo U55C
+
+The Alveo U55C uses the same FPGA die as the F2 (the U55C part is `xcu55c`, the VU47P die with
+16 GB of HBM), so the kernel and its timing carry over closely. The local proxy in `proxy/` is
+built for the U55C: it synthesizes the kernel for the U55C part and places and routes it inside
+the F2 kernel region (`proxy/f2_cl_region.xdc`, same sites on the same die), which gives a timing
+check on a local machine before paying for an F2 build. The systolic prototype in
+`kernel/systolic/` also has a U55C test kernel, link config and host program.
+
 ## Layout
 
 | Path | Contents |
@@ -46,7 +55,7 @@ full C simulation of the kernel is bit-identical to it.
 | `kernel/` | HLS sources: `vjepa2t.cpp` (top), `tile.h` (tile and matrix unit), `tile_attn.h` (attention), `gemm.h`, `units.h` (LayerNorm, row passes), `arith.h` (block floating point); the bit-exact model `spec_model.cpp`; testbenches `tb_*.cpp`; `hls.tcl`; `BUILD_CONFIG` with the exact macro set; `systolic/`, an exploratory systolic matrix unit |
 | `build/` | Build and run inputs: `link.ini` (12 AXI masters on `HBM[0, 2, …, 22]`), `kernel.vlnv`, `kernel.mhz` (125), `hbm.recipe` (0 = HBM AXI clock at 250 MHz), `abi.json` (buffer and register map), `afi.json` (our F2 image) and `prepare_weights.py` (a plain copy of the weights) |
 | `analysis/` | `check_ii.py` (loop II and pipeline depth from the C-synthesis reports), timing triage scripts, performance models and the precision study |
-| `proxy/` | Local place and route of the kernel region on the U55C part, a free timing check before a paid F2 build |
+| `proxy/` | U55C proxy: HLS for the U55C part (`proxy_hls.tcl`), a block design with the reference memory side (`proxy_bd*.tcl`), place and route inside the F2 kernel region (`proxy_pr.tcl`, `f2_cl_region.xdc`) and routed-timing analysis (`analyze_routed.tcl`) |
 
 ## Building
 
